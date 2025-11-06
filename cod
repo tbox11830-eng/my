@@ -1,0 +1,13 @@
+CREATE TABLE pagamentos(
+    pagamento_id INT AUTO_INCREMENT PRIMARY KEY,
+    apolice_id INT NOT NULL,
+    data_vencimento DATE NOT NULL,
+    data_pagamento DATE NULL,
+    valor DECIMAL(10,2) NOT NULL,
+    forma_pagamento ENUM('cartao','boleto','debito','pix') DEFAULT 'boleto',
+    status ENUM('pendente','pago','atrasado','cancelado') DEFAULT 'pendente',
+    observacao TEXT NULL,
+    data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (apolice_id) REFERENCES apolices(apolice_id)
+);
